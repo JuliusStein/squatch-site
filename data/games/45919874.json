@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24T01:18:38Z",
+  "updated": "2026-12-01T04:18:50Z",
   "id": "45919874",
   "periods": [
     "1",
@@ -18,9 +18,9 @@
         5
       ],
       "shots": [
-        3,
-        "-",
-        47,
+        16,
+        17,
+        17,
         50
       ],
       "powerPlay": "3 for 7 (42.86%)",
@@ -222,10 +222,10 @@
           "number": 1,
           "name": "Mike Cowell",
           "min": "60:00",
-          "sog": 7,
-          "ga": 7,
-          "sv": 0,
-          "svPct": 0.0
+          "sog": 43,
+          "ga": 6,
+          "sv": 37,
+          "svPct": 0.86
         },
         {
           "number": 34,
@@ -248,10 +248,10 @@
         7
       ],
       "shots": [
-        3,
-        2,
-        2,
-        7
+        18,
+        14,
+        12,
+        44
       ],
       "powerPlay": "2 for 5 (40.0%)",
       "penaltySummary": "23 minutes on 10 infractions",
