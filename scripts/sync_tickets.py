@@ -435,20 +435,31 @@ def send_emails(orders, passes, schedule):
         print(f"{len(due)} ticket email(s) waiting: add EMAIL_ADDRESS and EMAIL_APP_PASSWORD to send them.")
         return
     host, port = os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "465"))
-    with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=60) as smtp:
-        smtp.login(sender, password)
-        for s in due:
-            game = games.get(s["game"])
-            if not game:
-                print(f"::warning::Order {order_number(s['code'])}: game {s['game']} isn't in the schedule; not emailed.")
-                continue
-            try:
-                smtp.send_message(make_email(s, game, sender))
-            except smtplib.SMTPException as err:
-                print(f"::warning::Order {order_number(s['code'])}: email failed ({type(err).__name__}); will retry next run.")
-                continue
-            passes[lookup_id(s["code"])]["emailed"] = True
-            print(f"Emailed order {order_number(s['code'])}.")
+    sender = sender.strip()
+    password = "".join(password.split())  # Gmail shows app passwords with spaces; it wants them without
+    try:
+        with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=60) as smtp:
+            smtp.login(sender, password)
+            deliver(smtp, due, games, passes, sender)
+    except (smtplib.SMTPException, OSError) as err:
+        # Don't stop the sync: tickets still publish, and unsent emails are retried next run.
+        print(f"::warning::Couldn't send ticket emails ({type(err).__name__}: {str(err)[:200]}). "
+              "Check the EMAIL_ADDRESS and EMAIL_APP_PASSWORD secrets. Unsent emails will be retried next run.")
+
+
+def deliver(smtp, due, games, passes, sender):
+    for s in due:
+        game = games.get(s["game"])
+        if not game:
+            print(f"::warning::Order {order_number(s['code'])}: game {s['game']} isn't in the schedule; not emailed.")
+            continue
+        try:
+            smtp.send_message(make_email(s, game, sender))
+        except smtplib.SMTPException as err:
+            print(f"::warning::Order {order_number(s['code'])}: email failed ({type(err).__name__}); will retry next run.")
+            continue
+        passes[lookup_id(s["code"])]["emailed"] = True
+        print(f"Emailed order {order_number(s['code'])}.")
 
 
 # ---- Main ----
