@@ -208,11 +208,24 @@
     };
   }
 
+  // Payment captured: keep a copy of the ticket in this browser and open it.
   function onPaid(details, order) {
+    const capture = details?.purchase_units?.[0]?.payments?.captures?.[0] || {};
+    Ticket.saveLocal(order.code, {
+      name: order.name,
+      qty: order.quantity,
+      game: order.gameId,
+      pending: capture.status === "PENDING",
+      purchased: capture.create_time || new Date().toISOString(),
+      method: details?.payment_source?.venmo ? "Venmo" : "PayPal",
+      transaction: capture.id || "",
+      total: Number(capture.amount?.value) || order.quantity * TICKET_PRICE,
+    });
     const q = order.quantity;
-    setStatus(`Payment complete! ${q} ticket${q === 1 ? "" : "s"} for ${order.gameLabel.replace(/^Sasquatch /, "")}, under ${order.name}. PayPal has emailed your receipt.`, true);
+    setStatus(`Payment complete! Opening your ${q === 1 ? "ticket" : "tickets"}…`, true);
     form.reset();
     updateTotal();
+    location.href = `ticket.html#${order.code}`;
   }
 
   function clearErrors() {

@@ -546,3 +546,110 @@ h1, h2, h3, .brand-name, .eyebrow, .date-block, .btn, .filters button {
 .ticket-note { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 99px; background: #fbe3d3; color: var(--orange-deep); font-size: .75rem; font-weight: 600; }
 .ticket-none { margin: 0; padding: 12px 14px; border: 1px dashed var(--line); border-radius: var(--radius); color: var(--muted); font-size: .9rem; }
 .is-past-game { opacity: .75; }
+
+/* Ticket page (ticket.html): a pro-style hockey ticket, its status, and a receipt */
+.ticket-section { padding: 28px 0 56px; }
+.ticket-section .wrap { max-width: 760px; }
+.ticket-status {
+  display: grid; gap: 2px; margin: 0 0 18px; padding: 14px 18px 14px 52px; position: relative;
+  border-radius: var(--radius); border: 1px solid; background: var(--white);
+}
+.ticket-status::before {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  color: #fff; font-weight: 700; font-size: 15px;
+}
+.ticket-status strong { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 1.35rem; text-transform: uppercase; letter-spacing: .03em; line-height: 1.2; }
+.ticket-status span { color: var(--muted); }
+.ticket-status.is-ok { border-color: #2f7d4a; background: #eef7f0; }
+.ticket-status.is-ok strong { color: #22603a; }
+.ticket-status.is-ok::before { content: "✓"; background: #2f7d4a; }
+.ticket-status.is-wait { border-color: #c8901b; background: #fcf5e4; }
+.ticket-status.is-wait strong { color: #8a5a00; }
+.ticket-status.is-wait::before { content: "…"; background: #c8901b; }
+.ticket-status.is-bad { border-color: #b3261e; background: #fbeceb; }
+.ticket-status.is-bad strong { color: #8c1d18; }
+.ticket-status.is-bad::before { content: "!"; background: #b3261e; }
+
+.ticket {
+  display: grid; grid-template-columns: 1fr 190px;
+  background: var(--white); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 2px 4px rgb(29 20 40 / .08), 0 14px 34px rgb(29 20 40 / .14);
+}
+.ticket-main {
+  padding: 18px 22px 20px; color: var(--cream); position: relative;
+  background:
+    linear-gradient(115deg, transparent 62%, rgb(196 86 27 / .22) 62%, rgb(196 86 27 / .22) 70%, transparent 70%),
+    linear-gradient(160deg, var(--purple) 0%, var(--purple-deep) 100%);
+  border-left: 8px solid var(--orange);
+}
+.ticket-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgb(248 241 227 / .25); }
+.ticket-top img { width: 44px; height: 44px; border-radius: 50%; }
+.ticket-brand, .ticket-season, .ticket-fields dt, .ticket-holder span, .stub-admit, .stub-ga, .stub-order {
+  font-family: Oswald, "Arial Narrow", sans-serif; text-transform: uppercase; letter-spacing: .08em;
+}
+.ticket-brand { font-size: .95rem; font-weight: 600; }
+.ticket-season { margin-left: auto; font-size: .78rem; opacity: .8; }
+.ticket-event { display: grid; margin: 14px 0 6px; font-family: Oswald, "Arial Narrow", sans-serif; text-transform: uppercase; line-height: 1.02; }
+.ticket-home { font-size: clamp(1.5rem, 4.4vw, 2.15rem); font-weight: 700; }
+.ticket-vs { font-size: .85rem; color: #f0a070; letter-spacing: .2em; margin: 2px 0; }
+.ticket-away { font-size: clamp(1.25rem, 3.6vw, 1.7rem); font-weight: 600; }
+.ticket-when { display: flex; flex-wrap: wrap; gap: 4px 16px; font-family: Oswald, "Arial Narrow", sans-serif; font-size: 1.15rem; letter-spacing: .04em; }
+.ticket-when span + span { color: #f0a070; }
+.ticket-venue { text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; opacity: .85; margin-top: 2px; }
+.ticket-fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0 12px; }
+.ticket-fields div { border: 1px solid rgb(248 241 227 / .35); border-radius: 6px; padding: 6px 10px; }
+.ticket-fields dt { font-size: .66rem; opacity: .75; }
+.ticket-fields dd { margin: 0; font-family: Oswald, "Arial Narrow", sans-serif; font-size: 1.4rem; font-weight: 600; line-height: 1.1; }
+.ticket-holder { display: grid; }
+.ticket-holder span { font-size: .66rem; opacity: .75; }
+.ticket-holder strong { font-family: Oswald, "Arial Narrow", sans-serif; font-size: 1.2rem; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; overflow-wrap: anywhere; }
+
+.ticket-stub {
+  position: relative; display: grid; justify-items: center; align-content: center; gap: 8px;
+  padding: 18px 16px; color: var(--ink); text-align: center;
+  border-left: 2px dashed var(--line);
+}
+/* Notches where the stub tears off */
+.ticket-stub::before, .ticket-stub::after {
+  content: ""; position: absolute; left: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--cream);
+}
+.ticket-stub::before { top: -11px; }
+.ticket-stub::after { bottom: -11px; }
+.stub-admit { font-size: .85rem; color: var(--muted); }
+.stub-admit strong { color: var(--purple); font-size: 1.5rem; margin-left: 4px; }
+.stub-qr { width: 148px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.stub-qr svg { display: block; width: 100%; height: auto; }
+.stub-qr svg rect[fill="black"], .stub-qr svg path { fill: var(--purple-deep); }
+.stub-order { font-size: .95rem; font-weight: 600; color: var(--purple); }
+.stub-ga { font-size: .7rem; color: var(--muted); }
+.ticket-help { color: var(--muted); font-size: .92rem; margin: 14px 0 0; }
+
+.receipt {
+  max-width: 420px; margin: 28px auto 0; padding: 20px 22px 18px; background: #fff;
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Courier New", monospace; font-size: .9rem;
+  border: 1px solid var(--line); border-radius: 4px; position: relative;
+  -webkit-mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 16px 100%;
+          mask: radial-gradient(circle 6px at 50% 100%, transparent 98%, #000) 0 0 / 16px 100%;
+  padding-bottom: 26px;
+}
+.receipt h2 { margin: 0; text-align: center; font-size: 1.2rem; letter-spacing: .25em; text-transform: uppercase; color: var(--purple); }
+.receipt-note { text-align: center; color: var(--muted); font-size: .78rem; margin: 2px 0 12px; font-family: Inter, system-ui, sans-serif; }
+.receipt-lines { margin: 0; display: grid; gap: 4px; padding-bottom: 10px; border-bottom: 1px dashed var(--muted); }
+.receipt-lines div, .receipt-items div, .receipt-total { display: flex; justify-content: space-between; gap: 12px; }
+.receipt-lines dt { color: var(--muted); }
+.receipt-lines dd { margin: 0; text-align: right; overflow-wrap: anywhere; }
+.receipt-items { padding: 10px 0; border-bottom: 1px dashed var(--muted); }
+.receipt-items span:nth-child(2) { color: var(--muted); margin-left: auto; }
+.receipt-total { padding-top: 10px; font-weight: 700; font-size: 1.05rem; text-transform: uppercase; }
+
+@media (max-width: 600px) {
+  .ticket { grid-template-columns: 1fr; }
+  .ticket-main { border-left: 0; border-top: 8px solid var(--orange); }
+  .ticket-stub { border-left: 0; border-top: 2px dashed var(--line); grid-template-columns: auto auto; column-gap: 18px; }
+  .ticket-stub::before, .ticket-stub::after { top: -12px; left: auto; }
+  .ticket-stub::before { left: -11px; }
+  .ticket-stub::after { right: -11px; bottom: auto; }
+  .stub-qr { grid-row: span 3; width: 140px; }
+  .stub-admit, .stub-order, .stub-ga { justify-self: start; text-align: left; }
+}

@@ -4,8 +4,9 @@
 // The secret key never goes in the site: it lives only in GitHub repo secrets,
 // where scripts/sync_tickets.py uses it to read sales into the admin page.
 //
-// Each order carries "gameId|quantity|full name" in PayPal's custom_id field,
-// which is how a sale is matched to its game and buyer later.
+// Each order carries "gameId|quantity|full name|paypal or venmo" in PayPal's custom_id
+// field, which is how a sale is matched to its game and buyer later. Its invoice ID is
+// "SQ-gameId-<ticket code>": the secret code behind the ticket's QR code (see js/ticket.js).
 
 const PAYPAL_CLIENT_ID = "BAAW3w1DfUtzLYrnNViPmNtUJ8HPyFYHVu1FKs6wxxWI1fOpkNLGz3adomktf6OqBme4QwOMHYCaBdVm9U"; // paste the app's Client ID here; empty = ticket sales show "coming soon"
 const TICKET_PRICE = 10;     // USD per ticket
@@ -59,19 +60,21 @@ const Payments = (() => {
     const style = { layout: "vertical", color: "gold", shape: "rect", label: "pay", height: 45 };
     await paypal.Buttons({
       style,
-      onClick: (_data, actions) => {
+      onClick: (data, actions) => {
         order = getOrder();
+        if (order) order.method = data.fundingSource === "venmo" ? "venmo" : "paypal";
         return order ? actions.resolve() : actions.reject();
       },
       createOrder: (_data, actions) => {
         const q = order.quantity;
         const total = (q * TICKET_PRICE).toFixed(2);
+        order.code = Ticket.newCode();
         return actions.order.create({
           intent: "CAPTURE",
           purchase_units: [{
             reference_id: order.gameId,
-            custom_id: `${order.gameId}|${q}|${safe(order.name).slice(0, 100)}`,
-            invoice_id: `SQ-${order.gameId}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`,
+            custom_id: `${order.gameId}|${q}|${safe(order.name).slice(0, 100)}|${order.method}`,
+            invoice_id: `SQ-${order.gameId}-${order.code}`,
             description: safe(`${q} ticket${q === 1 ? "" : "s"}: ${order.gameLabel}`).slice(0, 127),
             amount: {
               currency_code: "USD",

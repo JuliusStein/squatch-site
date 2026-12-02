@@ -1,15 +1,18 @@
-# Every hour, read online ticket sales from PayPal into data/tickets.json (shown on
-# the admin page). If anything changed, commit it and redeploy the site.
-# Run it any time from the Actions tab.
+# Every 15 minutes, read online ticket sales from PayPal: update the admin page's buyer
+# list (data/tickets.json) and the encrypted tickets behind each QR code
+# (data/ticket-passes.json), and email new buyers their tickets. If anything changed,
+# commit it and redeploy the site. Run it any time from the Actions tab.
 #
 # Needs repo secrets PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET (Settings > Secrets and
 # variables > Actions). Until they're added, each run just says so and stops.
 # For PayPal sandbox (test) credentials, also add a repo variable PAYPAL_ENV = sandbox.
+# To email tickets, add repo secrets EMAIL_ADDRESS (the team Gmail address) and
+# EMAIL_APP_PASSWORD (a Gmail app password, not the account password).
 name: Sync ticket sales
 
 on:
   schedule:
-    - cron: "23 * * * *"
+    - cron: "8,23,38,53 * * * *"
   workflow_dispatch:
 
 concurrency:
@@ -30,23 +33,27 @@ jobs:
         with:
           python-version: "3.12"
 
+      - run: pip install cryptography segno
+
       - name: Read sales from PayPal
         env:
           PAYPAL_CLIENT_ID: ${{ secrets.PAYPAL_CLIENT_ID }}
           PAYPAL_CLIENT_SECRET: ${{ secrets.PAYPAL_CLIENT_SECRET }}
           PAYPAL_ENV: ${{ vars.PAYPAL_ENV }}
+          EMAIL_ADDRESS: ${{ secrets.EMAIL_ADDRESS }}
+          EMAIL_APP_PASSWORD: ${{ secrets.EMAIL_APP_PASSWORD }}
         run: python scripts/sync_tickets.py data
 
       - name: Commit changes
         id: commit
         run: |
-          if [ -z "$(git status --porcelain -- data/tickets.json)" ]; then
+          if [ -z "$(git status --porcelain -- data/tickets.json data/ticket-passes.json)" ]; then
             echo "No new sales."
             echo "changed=false" >> "$GITHUB_OUTPUT"
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add data/tickets.json
+            git add data/tickets.json data/ticket-passes.json
             git commit -m "Update ticket sales from PayPal"
             git pull --rebase origin main
             git push

@@ -45,11 +45,35 @@ Home-game tickets are $10, paid with PayPal or Venmo through PayPal's buttons
   the site's files. For sandbox credentials, add a repo variable `PAYPAL_ENV` = `sandbox`.
 - The PayPal app needs **Transaction search** turned on in the PayPal developer dashboard.
 
-The **Sync ticket sales** GitHub Action runs every hour. `scripts/sync_tickets.py`
+The **Sync ticket sales** GitHub Action runs every 15 minutes. `scripts/sync_tickets.py`
 reads sales from PayPal and writes `data/tickets.json`, which the admin page shows
 by game. PayPal can take up to about 3 hours to report a sale. Refunded orders
 drop off. Orders whose amount isn't $10 a ticket are flagged.
 
 `data/tickets.json` is public like the rest of the site, so it holds only each
 buyer's first initial, last name and ticket count. Emails and payments stay in PayPal.
+
+### Ticket emails and QR codes
+
+Each order gets a random ticket code at checkout (`js/ticket.js`), sent to PayPal in
+the order's invoice ID. Right after paying, the buyer lands on `ticket.html#<code>`,
+which shows their ticket and, on that device only, a receipt.
+
+The sync also writes `data/ticket-passes.json`: one entry per ticket, keyed by a hash
+of its code and encrypted with a key made from the code, so the public file reveals
+no codes, names or emails. Scanning a ticket's QR code opens `ticket.html#<code>`,
+which decrypts its entry and shows the ticket with **Paid · Confirmed**, **Payment
+pending**, or **Refunded · Not valid**, plus how many people it admits (lowered
+after a partial refund). A ticket can be scanned any number of times; the site
+doesn't track who has already entered.
+
+New paid tickets are emailed to the buyer's PayPal email address once each: a branded
+ticket with its QR code, the game, and a receipt. To turn this on:
+
+1. Turn on 2-Step Verification for the team Gmail account, then create an
+   **app password** (Google Account > Security > App passwords).
+2. Add repo secrets `EMAIL_ADDRESS` (the Gmail address) and `EMAIL_APP_PASSWORD`.
+
+Until then, tickets still work from the QR page, and the waiting emails go out on the
+first run after the secrets are added. Gmail allows about 500 emails a day.
 To change the price, change `TICKET_PRICE` in both `js/payments.js` and `scripts/sync_tickets.py`.
