@@ -24,7 +24,7 @@ Environment variables (GitHub repo secrets in the "Sync ticket sales" workflow):
   EMAIL_ADDRESS, EMAIL_APP_PASSWORD        Gmail address and app password that send tickets;
                                            without them, tickets are published but not emailed
                                            (they're emailed on the first run after they're added)
-  SMTP_HOST, SMTP_PORT                     optional; default smtp.gmail.com, 465
+  SMTP_HOST                                optional; default smtp.gmail.com (tries port 465, then 587)
   SITE_URL                                 optional; default https://salemsasquatch.com
 
 Orders made before checkout created ticket codes get one made from the PayPal secret
@@ -434,17 +434,43 @@ def send_emails(orders, passes, schedule):
     if not sender or not password:
         print(f"{len(due)} ticket email(s) waiting: add EMAIL_ADDRESS and EMAIL_APP_PASSWORD to send them.")
         return
-    host, port = os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "465"))
+    host = os.environ.get("SMTP_HOST", "smtp.gmail.com")
     sender = sender.strip()
     password = "".join(password.split())  # Gmail shows app passwords with spaces; it wants them without
-    try:
-        with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=60) as smtp:
-            smtp.login(sender, password)
-            deliver(smtp, due, games, passes, sender)
-    except (smtplib.SMTPException, OSError) as err:
-        # Don't stop the sync: tickets still publish, and unsent emails are retried next run.
-        print(f"::warning::Couldn't send ticket emails ({type(err).__name__}: {str(err)[:200]}). "
-              "Check the EMAIL_ADDRESS and EMAIL_APP_PASSWORD secrets. Unsent emails will be retried next run.")
+    # What kind of address and password these are, without revealing either.
+    domain = sender.rsplit("@", 1)[1] if "@" in sender else "(no @ in the address)"
+    print(f"Email sign-in: address at {domain}; password is {len(password)} characters, "
+          f"letters only: {'yes' if password.isalpha() else 'no'}, "
+          f"lowercase: {'yes' if password.islower() else 'no'}, plain ASCII: {'yes' if password.isascii() else 'no'}.")
+
+    def ssl_465():
+        return smtplib.SMTP_SSL(host, 465, context=ssl.create_default_context(), timeout=60)
+
+    def starttls_587():
+        smtp = smtplib.SMTP(host, 587, timeout=60)
+        smtp.ehlo()
+        smtp.starttls(context=ssl.create_default_context())
+        smtp.ehlo()
+        return smtp
+
+    errors = []
+    for name, connect in (("port 465", ssl_465), ("port 587", starttls_587)):
+        try:
+            with connect() as smtp:
+                print(f"Connected to {host} on {name}; it offers sign-in by: {smtp.esmtp_features.get('auth', '?').strip()}")
+                smtp.login(sender, password)
+                print(f"Signed in on {name}.")
+                deliver(smtp, due, games, passes, sender)
+            return
+        except smtplib.SMTPAuthenticationError as err:
+            msg = err.smtp_error.decode("utf-8", "replace") if isinstance(err.smtp_error, bytes) else str(err.smtp_error)
+            errors.append(f"{name}: Gmail said {err.smtp_code} {' '.join(msg.split())[:300]}")
+            break  # wrong address or password; trying the other port won't help
+        except (smtplib.SMTPException, OSError) as err:
+            errors.append(f"{name}: {type(err).__name__}: {str(err)[:200]}")
+    # Don't stop the sync: tickets still publish, and unsent emails are retried next run.
+    print(f"::warning::Couldn't send ticket emails ({'; '.join(errors)}). "
+          "Check the EMAIL_ADDRESS and EMAIL_APP_PASSWORD secrets. Unsent emails will be retried next run.")
 
 
 def deliver(smtp, due, games, passes, sender):
