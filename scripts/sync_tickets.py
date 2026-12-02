@@ -27,6 +27,10 @@ Environment variables (GitHub repo secrets in the "Sync ticket sales" workflow):
   SMTP_HOST, SMTP_PORT                     optional; default smtp.gmail.com, 465
   SITE_URL                                 optional; default https://salemsasquatch.com
 
+Orders made before checkout created ticket codes get one made from the PayPal secret
+(see legacy_code), so replacing that secret breaks those older orders' QR codes.
+Tickets for games already played aren't emailed.
+
 PayPal can take up to about 3 hours to list a new sale in Transaction Search, and the
 app must have "Transaction search" turned on in the PayPal developer dashboard.
 
@@ -35,6 +39,7 @@ Usage: python scripts/sync_tickets.py [data_dir]
 """
 import base64
 import hashlib
+import hmac
 import html
 import io
 import json
@@ -136,8 +141,8 @@ def read_orders(details):
         sales[t["transaction_id"]] = {
             "transaction": t["transaction_id"],
             "game": m.group(1), "qty": int(m.group(2)), "fullName": tidy_name(m.group(3).strip()),
-            "method": "Venmo" if m.group(4) == "venmo" else "PayPal",
-            "code": inv.group(2) if inv and inv.group(1) == m.group(1) else None,
+            "method": {"venmo": "Venmo", "paypal": "PayPal"}.get(m.group(4), "PayPal or Venmo"),
+            "code": inv.group(2) if inv and inv.group(1) == m.group(1) else legacy_code(t["transaction_id"]),
             "amount": amount, "pending": t.get("transaction_status") == "P",
             "when": t.get("transaction_initiation_date", ""),
             "email": (d.get("payer_info") or {}).get("email_address"),
@@ -175,6 +180,19 @@ def buyer_list(orders):
 
 
 # ---- Encrypted ticket entries ----
+
+def legacy_code(transaction_id):
+    """A ticket code for an order made before checkout created one (before Dec 2, 2026).
+
+    Made from the transaction ID and the PayPal app's secret key, so it's the same on every
+    run but can't be worked out without that secret. If the PayPal secret is ever replaced,
+    these older orders' QR codes stop working (orders with their own code are unaffected)."""
+    key = os.environ.get("PAYPAL_CLIENT_SECRET")
+    if not key:
+        return None
+    digest = hmac.new(key.encode(), f"legacy-ticket:{transaction_id}".encode(), hashlib.sha256).digest()[:16]
+    return base64.b32encode(digest).decode().rstrip("=").lower()
+
 
 def sha(text):
     return hashlib.sha256(text.encode("utf-8")).digest()
@@ -406,14 +424,16 @@ def make_email(s, game, sender):
 
 def send_emails(orders, passes, schedule):
     sender, password = os.environ.get("EMAIL_ADDRESS"), os.environ.get("EMAIL_APP_PASSWORD")
-    due = [s for s in orders if s["code"] and s["status"] == "paid" and s["email"]
+    games = {g["id"]: g for g in schedule.get("games", [])}
+    today = datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=-5))).date().isoformat()
+    played = lambda s: s["game"] in games and games[s["game"]]["date"] < today
+    due = [s for s in orders if s["code"] and s["status"] == "paid" and s["email"] and not played(s)
            and not passes[lookup_id(s["code"])].get("emailed")]
     if not due:
         return
     if not sender or not password:
         print(f"{len(due)} ticket email(s) waiting: add EMAIL_ADDRESS and EMAIL_APP_PASSWORD to send them.")
         return
-    games = {g["id"]: g for g in schedule.get("games", [])}
     host, port = os.environ.get("SMTP_HOST", "smtp.gmail.com"), int(os.environ.get("SMTP_PORT", "465"))
     with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context(), timeout=60) as smtp:
         smtp.login(sender, password)

@@ -74,6 +74,10 @@ ticket with its QR code, the game, and a receipt. To turn this on:
    **app password** (Google Account > Security > App passwords).
 2. Add repo secrets `EMAIL_ADDRESS` (the Gmail address) and `EMAIL_APP_PASSWORD`.
 
+Orders made before ticket codes existed (before Dec 2, 2026) get a code made from the
+PayPal secret, so replacing the PayPal secret breaks those older QR codes. Tickets for
+games already played aren't emailed.
+
 Until then, tickets still work from the QR page, and the waiting emails go out on the
 first run after the secrets are added. Gmail allows about 500 emails a day.
 To change the price, change `TICKET_PRICE` in both `js/payments.js` and `scripts/sync_tickets.py`.
