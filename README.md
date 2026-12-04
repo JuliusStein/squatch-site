@@ -1,6 +1,6 @@
 # Salem Sasquatch site
 
-Live at https://salemsasquatch.com.
+Live at https://salemsasquatch.com (deployed by GitHub Pages).
 
 ## Where the data comes from
 
