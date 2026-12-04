@@ -31,7 +31,8 @@ thecohl.com.
 
 ## Videos
 
-The **Videos** page (`videos.html`) shows every video in [`data/videos.json`](data/videos.json),
+The **Videos** page (`videos.html`) isn't linked from the menu right now (to bring the tab back, add
+`<a href="videos.html">Videos</a>` after the Stats link in each page's `<nav>`). It shows every video in [`data/videos.json`](data/videos.json),
 grouped by season, newest first. Videos tied to one of this season's games also show at the
 top of that game's box score, and its schedule row reads "Video & box score". The list is
 edited by hand; each entry looks like:
