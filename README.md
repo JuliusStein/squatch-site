@@ -81,3 +81,18 @@ games already played aren't emailed.
 Until then, tickets still work from the QR page, and the waiting emails go out on the
 first run after the secrets are added. Gmail allows about 500 emails a day.
 To change the price, change `TICKET_PRICE` in both `js/payments.js` and `scripts/sync_tickets.py`.
+
+## Analytics
+
+Google Analytics 4, set up in `js/analytics.js` (paste the property's Measurement ID,
+`G-...`, into `GA_MEASUREMENT_ID`; while it's empty nothing loads). Every public page
+loads it; the admin page doesn't. Besides traffic, locations, referrers and engaged
+time, it sends these events:
+
+- `ticket_button_click` (game_id): a "Get tickets" button
+- `purchase` (value, items, payment_type): a completed PayPal or Venmo payment; no names or emails
+- `box_score_click` (game_id) and `instagram_click`
+
+Pages are reported without the part after `#`, which on `ticket.html` is the ticket's
+secret code. Tag links you share (for example `?utm_source=instagram`) so their visits
+are credited correctly, including ones that arrive through salemsquatch.com.

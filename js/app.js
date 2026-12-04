@@ -225,7 +225,15 @@
     setStatus(`Payment complete! Opening your ${q === 1 ? "ticket" : "tickets"}…`, true);
     form.reset();
     updateTotal();
-    location.href = `ticket.html#${order.code}`;
+    // Count the sale in analytics (no names or emails), then open the ticket.
+    const sent = window.track ? track("purchase", {
+      transaction_id: capture.id || `web-${Date.now()}`,
+      value: q * TICKET_PRICE,
+      currency: "USD",
+      payment_type: details?.payment_source?.venmo ? "Venmo" : "PayPal",
+      items: [{ item_id: order.gameId, item_name: `Ticket: vs ${currentGame.opponent}`, price: TICKET_PRICE, quantity: q }],
+    }) : Promise.resolve();
+    sent.finally(() => { location.href = `ticket.html#${order.code}`; });
   }
 
   function clearErrors() {
