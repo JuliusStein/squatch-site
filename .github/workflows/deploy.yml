@@ -15,7 +15,29 @@ permissions:
   id-token: write
 
 jobs:
+  # Two jobs, GitHub's standard Pages setup: deploying in the same job right after the
+  # upload sometimes can't find the upload yet (actions/deploy-pages#451).
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # Latest main, so a deploy called right after a data commit includes it.
+          ref: main
+
+      - name: Assemble site
+        run: |
+          mkdir _site
+          cp -r index.html roster.html standings.html stats.html game.html ticket.html admin.html roster.json assets css js data _site/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
   deploy:
+    needs: build
     runs-on: ubuntu-latest
     concurrency:
       group: pages
@@ -24,21 +46,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-        with:
-          # Latest main, so a deploy called right after a data commit includes it.
-          ref: main
-
-      - name: Assemble site
-        run: |
-          mkdir _site
-          cp -r index.html roster.html standings.html stats.html game.html ticket.html admin.html roster.json .nojekyll assets css js data _site/
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: _site
-
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
