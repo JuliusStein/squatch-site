@@ -31,8 +31,8 @@ thecohl.com.
 
 ## Game videos
 
-Game videos come from [Scott Isbell's YouTube channel](https://www.youtube.com/c/ScottIsbell)
-and are listed by hand in [`data/videos.json`](data/videos.json), keyed by the game's id
+Game videos come mostly from [Scott Isbell's YouTube channel](https://www.youtube.com/c/ScottIsbell)
+(any public YouTube video that allows embedding works) and are listed by hand in [`data/videos.json`](data/videos.json), keyed by the game's id
 (the number in `game.html?id=...`). Each entry is a YouTube video id (the part after
 `watch?v=` or `youtu.be/`) and a short title such as "Full game" or "Highlight":
 
