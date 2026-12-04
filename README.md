@@ -29,19 +29,26 @@ Update `SUBSEASON`, `SEASON`, `SEASON_START_YEAR` and the team page numbers at
 the top of `scripts/update_league_data.py` to match the new season's links on
 thecohl.com.
 
-## Game videos
+## Videos
 
-Game videos come mostly from [Scott Isbell's YouTube channel](https://www.youtube.com/c/ScottIsbell)
-(any public YouTube video that allows embedding works) and are listed by hand in [`data/videos.json`](data/videos.json), keyed by the game's id
-(the number in `game.html?id=...`). Each entry is a YouTube video id (the part after
-`watch?v=` or `youtu.be/`) and a short title such as "Full game" or "Highlight":
+The **Videos** page (`videos.html`) shows every video in [`data/videos.json`](data/videos.json),
+grouped by season, newest first. Videos tied to one of this season's games also show at the
+top of that game's box score, and its schedule row reads "Video & box score". The list is
+edited by hand; each entry looks like:
 
 ```json
-"45919860": [ { "id": "abcdefghijk", "title": "Full game" } ]
+{ "id": "abcdefghijk", "game": "45919860", "label": "Full game",
+  "title": "Title as on YouTube", "channel": "Scott Isbell", "posted": "2026-10-26" }
 ```
 
-The video shows at the top of the game's box score page, and the schedule row reads
-"Video & box score". YouTube's player loads only when someone presses play.
+- `id`: the part after `watch?v=` or `youtu.be/`
+- `game`: this season's game id (the number in `game.html?id=...`); leave it out for other videos
+- `gameDate`: the game day, for an older game (otherwise the page shows the posted date)
+- `label`: a short tag such as "Full game", "Highlight" or "Mic'd up"
+- `embed: false`: for a video whose owner doesn't allow playing it on other sites; it
+  opens on YouTube instead (the Hudson Valley Reapers video is like this)
+
+YouTube's player loads only when someone presses play.
 
 ## Roster
 

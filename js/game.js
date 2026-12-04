@@ -27,7 +27,7 @@
   if (!/^\d+$/.test(id)) return fail("No game was picked.");
 
   const get = (f) => fetch(f, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-  const [game, schedule, videoData] = await Promise.all([get(`data/games/${id}.json`), get("data/schedule.json"), get("data/videos.json")]);
+  const [game, schedule, videoData] = await Promise.all([get(`data/games/${id}.json`), get("data/schedule.json"), Videos.load()]);
   if (!game) return fail("The box score for this game isn't available yet. Box scores are added on the Monday after each game.");
   const meta = (schedule?.games || []).find((g) => g.id === id);
 
@@ -149,20 +149,12 @@
         "goalie-table") : ""}`;
   }).join("");
 
-  // ---- Game video (from data/videos.json) ----
-  // Shows YouTube's thumbnail first; the player (and YouTube itself) loads only when clicked.
-  const videos = (videoData?.games?.[id] || []).filter((v) => /^[\w-]{11}$/.test(v.id));
+  // ---- Game videos (data/videos.json) ----
+  const videos = videoData.filter((v) => v.game === id);
   const videoSection = videos.length ? `
     <h2 class="division-title">${videos.length === 1 ? "Game video" : "Game videos"}</h2>
     <div class="videos${videos.length > 1 ? " has-many" : ""}">
-      ${videos.map((v) => `
-        <figure class="video">
-          <button type="button" class="video-frame" data-video="${v.id}" aria-label="Play video: ${esc(v.title || "Game video")}">
-            <img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy">
-            <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
-          </button>
-          <figcaption>${esc(v.title || "Game video")} · <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener">Watch on YouTube</a></figcaption>
-        </figure>`).join("")}
+      ${videos.map((v) => Videos.card(v)).join("")}
     </div>` : "";
 
   out.innerHTML = `
@@ -179,17 +171,5 @@
     <h2 class="division-title">Players</h2>
     ${playerTables}`;
 
-  out.addEventListener("click", (e) => {
-    const btn = e.target.closest("[data-video]");
-    if (!btn) return;
-    const vid = btn.dataset.video;
-    const frame = document.createElement("iframe");
-    frame.src = `https://www.youtube-nocookie.com/embed/${vid}?autoplay=1&rel=0`;
-    frame.title = btn.getAttribute("aria-label").replace(/^Play video: /, "");
-    frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    frame.allowFullscreen = true;
-    frame.className = "video-frame";
-    btn.replaceWith(frame);
-    if (window.track) track("video_play", { game_id: id, video_id: vid });
-  });
+  Videos.bind(out, (vid) => window.track && track("video_play", { game_id: id, video_id: vid }));
 })();

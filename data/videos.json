@@ -1,16 +1,13 @@
 {
-  "channel": "https://www.youtube.com/c/ScottIsbell",
-  "games": {
-    "45919855": [
-      { "id": "X1mxeIrfncw", "title": "Full game" },
-      { "id": "tiwaycwMxRA", "title": "Highlight" }
-    ],
-    "45919861": [
-      { "id": "gCcvwva7PGE", "title": "Full game" },
-      { "id": "GqNIEcBJ9TI", "title": "Things Got UGLY in This Hockey Game (Brody Trew)" }
-    ],
-    "45919874": [
-      { "id": "Oz6w_t_A2_o", "title": "Full game" }
-    ]
-  }
+  "videos": [
+    { "id": "X1mxeIrfncw", "game": "45919855", "label": "Full game", "title": "10_17_26 Hockey Game Salem Sasquatch vs Boston Gold Kings", "channel": "Scott Isbell", "posted": "2026-10-22" },
+    { "id": "tiwaycwMxRA", "game": "45919855", "label": "Highlight", "title": "10-17-26 Salem Sasquatch vs. Boston Gold Kings Chaos", "channel": "Scott Isbell", "posted": "2026-10-25" },
+    { "id": "gCcvwva7PGE", "game": "45919861", "label": "Full game", "title": "10-31-26 Salem Sasquatch vs CT Nutmeggers Northford, CT", "channel": "Scott Isbell", "posted": "2026-11-02" },
+    { "id": "GqNIEcBJ9TI", "game": "45919861", "label": "Mic'd up", "title": "Things Got UGLY in This Hockey Game", "channel": "Brody Trew", "posted": "2026-11-06" },
+    { "id": "Oz6w_t_A2_o", "game": "45919874", "label": "Full game", "title": "11/21/26 Salem Sasquatch Vs Boston Gold Kings COHL", "channel": "Scott Isbell", "posted": "2026-11-28" },
+    { "id": "agaqORupLYA", "gameDate": "2026-01-10", "label": "Full game", "title": "Hudson Valley Reapers Vs. Salem Sasquatch - 1/10/2026", "channel": "Hudson Valley Reapers", "posted": "2026-01-11", "embed": false },
+    { "id": "5NoBkkaXCB8", "label": "Mic'd up", "title": "The Dirtiest Team in the League...", "channel": "Trew Crew", "posted": "2025-12-20" },
+    { "id": "z58mP0-V9nU", "label": "Mic'd up", "title": "The most hated team in the league...", "channel": "Trew Crew", "posted": "2025-02-06" },
+    { "id": "k2Vrdjt0nuQ", "label": "Mic'd up", "title": "DIRTIEST GAME OF THE SEASON * MIC'D UP 5*", "channel": "Trew Crew", "posted": "2024-12-30" }
+  ]
 }

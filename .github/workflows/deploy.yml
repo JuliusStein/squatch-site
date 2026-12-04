@@ -28,7 +28,7 @@ jobs:
       - name: Assemble site
         run: |
           mkdir _site
-          cp -r index.html roster.html standings.html stats.html game.html ticket.html admin.html roster.json assets css js data _site/
+          cp -r index.html roster.html standings.html stats.html game.html ticket.html videos.html admin.html roster.json assets css js data _site/
 
       - uses: actions/configure-pages@v6
 

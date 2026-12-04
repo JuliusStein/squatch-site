@@ -32,7 +32,7 @@
     listEl.innerHTML = '<p class="empty">The schedule couldn\'t be loaded right now. Please try again shortly.</p>';
     return;
   }
-  const withVideo = new Set(Object.keys((await videosReq).games || {}));
+  const withVideo = new Set(((await videosReq).videos || []).map((v) => v.game).filter(Boolean));
 
   const fmt = {
     dow: (d) => d.toLocaleDateString("en-US", { weekday: "short" }),
