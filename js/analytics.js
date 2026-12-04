@@ -9,7 +9,7 @@ function gtag() { dataLayer.push(arguments); }
 // Sends an event. Returns a promise that settles when it's sent (or after a short wait),
 // so a page can send one right before navigating away.
 window.track = function (name, params = {}) {
-  if (!GA_MEASUREMENT_ID) return Promise.resolve();
+  if (!GA_MEASUREMENT_ID || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return Promise.resolve();
   return new Promise((resolve) => {
     const done = () => resolve();
     setTimeout(done, 800);
@@ -19,6 +19,8 @@ window.track = function (name, params = {}) {
 
 (function () {
   if (!GA_MEASUREMENT_ID) return;
+  // Don't count visits to a copy running on this computer.
+  if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) return;
   const s = document.createElement("script");
   s.async = true;
   s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_MEASUREMENT_ID)}`;

@@ -10,6 +10,8 @@
 
   const listEl = document.getElementById("game-list");
   let games;
+  // Games with a YouTube video (data/videos.json, edited by hand). Optional.
+  const videosReq = fetch("data/videos.json", { cache: "no-cache" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
   try {
     const res = await fetch(SCHEDULE_URL, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -30,6 +32,7 @@
     listEl.innerHTML = '<p class="empty">The schedule couldn\'t be loaded right now. Please try again shortly.</p>';
     return;
   }
+  const withVideo = new Set(Object.keys((await videosReq).games || {}));
 
   const fmt = {
     dow: (d) => d.toLocaleDateString("en-US", { weekday: "short" }),
@@ -69,7 +72,7 @@
         <span class="score score-${s.result.toLowerCase()}">
           <span class="score-result">${s.result}</span> ${s.salem}–${s.opponent}${s.note ? ` <small>${esc(s.note)}</small>` : ""}
         </span>
-        <span class="box-link">Box score ›</span>
+        <span class="box-link">${withVideo.has(g.id) ? '<span class="box-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>Video &amp; box score ›</span>' : "Box score ›"}</span>
       </a>`;
     }
     else if (g.status) action = `<span class="status-text">${esc(g.status)}</span>`;

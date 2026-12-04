@@ -653,3 +653,26 @@ h1, h2, h3, .brand-name, .eyebrow, .date-block, .btn, .filters button {
   .stub-qr { grid-row: span 3; width: 140px; }
   .stub-admit, .stub-order, .stub-ga { justify-self: start; text-align: left; }
 }
+
+/* Box score: game videos (thumbnail first; the YouTube player loads on click) */
+.videos { display: grid; gap: 18px; max-width: 860px; margin: 0 0 8px; }
+.videos.has-many { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.video { margin: 0; }
+.video-frame {
+  display: block; position: relative; width: 100%; aspect-ratio: 16 / 9; padding: 0; border: 0;
+  border-radius: var(--radius); overflow: hidden; background: var(--purple-deep); box-shadow: var(--shadow); cursor: pointer;
+}
+.video-frame img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .15s; }
+.video-frame:hover img { opacity: .85; }
+.video-play {
+  position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; translate: -50% -50%;
+  display: grid; place-items: center; border-radius: 50%; color: var(--white);
+  background: var(--orange); box-shadow: 0 6px 24px rgb(0 0 0 / .35); transition: transform .15s;
+}
+.video-play svg { width: 34px; height: 34px; margin-left: 4px; }
+.video-frame:hover .video-play { transform: scale(1.08); }
+.video-frame:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
+.video figcaption { margin-top: 8px; font-size: .9rem; color: var(--muted); }
+.video figcaption a { color: var(--orange-deep); font-weight: 600; }
+.box-video { display: inline-flex; align-items: center; gap: 4px; }
+.box-video svg { width: 12px; height: 12px; }
