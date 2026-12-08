@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24T01:18:38Z",
+  "updated": "2026-12-08T03:15:20Z",
   "season": "2026–27",
   "divisions": [
     {
@@ -7,17 +7,17 @@
       "teams": [
         {
           "name": "Salem Sasquatch",
-          "gp": 6,
-          "w": 4,
+          "gp": 7,
+          "w": 5,
           "l": 0,
           "t": 0,
           "otl": 2,
           "sol": 0,
-          "pts": 10,
-          "gf": 42,
-          "ga": 32,
-          "diff": 10,
-          "divRecord": "3-0-0-1-0"
+          "pts": 12,
+          "gf": 50,
+          "ga": 35,
+          "diff": 15,
+          "divRecord": "4-0-0-1-0"
         },
         {
           "name": "Boston Gold Kings",
@@ -35,17 +35,17 @@
         },
         {
           "name": "Norfolk Mallards",
-          "gp": 5,
+          "gp": 6,
           "w": 1,
-          "l": 4,
+          "l": 5,
           "t": 0,
           "otl": 0,
           "sol": 0,
           "pts": 2,
-          "gf": 12,
-          "ga": 31,
-          "diff": -19,
-          "divRecord": "0-2-0-0-0"
+          "gf": 15,
+          "ga": 39,
+          "diff": -24,
+          "divRecord": "0-3-0-0-0"
         }
       ]
     },
@@ -54,17 +54,17 @@
       "teams": [
         {
           "name": "Connecticut Nutmeggers",
-          "gp": 6,
-          "w": 4,
+          "gp": 7,
+          "w": 5,
           "l": 1,
           "t": 0,
           "otl": 1,
           "sol": 0,
-          "pts": 9,
-          "gf": 38,
-          "ga": 25,
-          "diff": 13,
-          "divRecord": "1-0-0-1-0"
+          "pts": 11,
+          "gf": 45,
+          "ga": 27,
+          "diff": 18,
+          "divRecord": "2-0-0-1-0"
         },
         {
           "name": "Hudson Valley Reapers",
@@ -82,17 +82,17 @@
         },
         {
           "name": "Holyoke Papermen",
-          "gp": 5,
+          "gp": 6,
           "w": 1,
-          "l": 4,
+          "l": 5,
           "t": 0,
           "otl": 0,
           "sol": 0,
           "pts": 2,
-          "gf": 24,
-          "ga": 44,
-          "diff": -20,
-          "divRecord": "0-2-0-0-0"
+          "gf": 26,
+          "ga": 51,
+          "diff": -25,
+          "divRecord": "0-3-0-0-0"
         }
       ]
     }

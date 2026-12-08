@@ -1,0 +1,757 @@
+{
+  "updated": "2026-12-08T03:15:20Z",
+  "id": "45919878",
+  "periods": [
+    "1",
+    "2",
+    "3"
+  ],
+  "note": "",
+  "teams": [
+    {
+      "name": "Norfolk Mallards",
+      "us": false,
+      "goals": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "shots": [
+        8,
+        6,
+        12,
+        26
+      ],
+      "powerPlay": "0 for 2 (0.0%)",
+      "penaltySummary": "6 minutes on 3 infractions",
+      "skaters": [
+        {
+          "number": 9,
+          "name": "Liam Potts",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 11,
+          "name": "Caden Rakes",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 15,
+          "name": "Gavin Alves",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 16,
+          "name": "Kyle Mastroianni",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 4,
+          "plusMinus": 0
+        },
+        {
+          "number": 26,
+          "name": "Brody Shaw",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 27,
+          "name": "Nicholas Raptis",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 28,
+          "name": "Cameron Lindsay",
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "sog": 2,
+          "pim": 2,
+          "plusMinus": 0
+        },
+        {
+          "number": 34,
+          "name": "Thomas Deguire",
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 37,
+          "name": "Nathan Hicks",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 41,
+          "name": "Matthew Brooker",
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "sog": 1,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 42,
+          "name": "Jack Moran",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 52,
+          "name": "Antonio Mancini",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 67,
+          "name": "Cam King",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 74,
+          "name": "Ryan O’Connor",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 77,
+          "name": "David Piela",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 88,
+          "name": "David Duffy",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        }
+      ],
+      "goalies": [
+        {
+          "number": 1,
+          "name": "Justin Koulalis",
+          "min": "0:00",
+          "sog": 0,
+          "ga": 0,
+          "sv": 0,
+          "svPct": 0.0
+        },
+        {
+          "number": 30,
+          "name": "Aaron Bell",
+          "min": "0:00",
+          "sog": 0,
+          "ga": 0,
+          "sv": 0,
+          "svPct": 0.0
+        },
+        {
+          "number": 35,
+          "name": "Chris Baker",
+          "min": "60:00",
+          "sog": 46,
+          "ga": 7,
+          "sv": 39,
+          "svPct": 0.848
+        }
+      ]
+    },
+    {
+      "name": "Salem Sasquatch",
+      "us": true,
+      "goals": [
+        2,
+        3,
+        3,
+        8
+      ],
+      "shots": [
+        18,
+        14,
+        14,
+        46
+      ],
+      "powerPlay": "0 for 3 (0.0%)",
+      "penaltySummary": "4 minutes on 2 infractions",
+      "skaters": [
+        {
+          "number": 2,
+          "name": "Julius Stein",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 4,
+          "name": "Shamus Doherty",
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 7,
+          "name": "Jackson Legro",
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 7,
+          "name": "Richard Colarusso",
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "sog": 0,
+          "pim": 2,
+          "plusMinus": 0
+        },
+        {
+          "number": 9,
+          "name": "Jacob Howell",
+          "g": 1,
+          "a": 1,
+          "pts": 2,
+          "sog": 1,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 11,
+          "name": "Robert Murphy",
+          "g": 0,
+          "a": 1,
+          "pts": 1,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 13,
+          "name": "John Hamilton",
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 14,
+          "name": "Brady Plante",
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "sog": 1,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 18,
+          "name": "Brendan Young",
+          "g": 2,
+          "a": 3,
+          "pts": 5,
+          "sog": 2,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 27,
+          "name": "Reed Chuda",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 37,
+          "name": "Luke Plumley",
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "sog": 0,
+          "pim": 2,
+          "plusMinus": 0
+        },
+        {
+          "number": 47,
+          "name": "Justin Pitari",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 59,
+          "name": "James Willett",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 69,
+          "name": "Jack Doherty",
+          "g": 0,
+          "a": 2,
+          "pts": 2,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 71,
+          "name": "Tucker Twardosky",
+          "g": 2,
+          "a": 0,
+          "pts": 2,
+          "sog": 2,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 74,
+          "name": "Patrick Wrenn",
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "sog": 1,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 81,
+          "name": "Robert Ghergurovich",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 88,
+          "name": "Dylan Vrees",
+          "g": 1,
+          "a": 0,
+          "pts": 1,
+          "sog": 1,
+          "pim": 0,
+          "plusMinus": 0
+        },
+        {
+          "number": 93,
+          "name": "Brad Perry",
+          "g": 0,
+          "a": 0,
+          "pts": 0,
+          "sog": 0,
+          "pim": 0,
+          "plusMinus": 0
+        }
+      ],
+      "goalies": [
+        {
+          "number": 1,
+          "name": "Braxton Castagno",
+          "min": "60:00",
+          "sog": 26,
+          "ga": 3,
+          "sv": 23,
+          "svPct": 0.885
+        },
+        {
+          "number": 30,
+          "name": "Hunter Tetreault",
+          "min": "0:00",
+          "sog": 0,
+          "ga": 0,
+          "sv": 0,
+          "svPct": 0.0
+        }
+      ]
+    }
+  ],
+  "scoring": [
+    {
+      "period": "1st Period",
+      "clock": "1:29",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 14,
+        "name": "Brady Plante"
+      },
+      "assists": [
+        {
+          "number": 69,
+          "name": "Jack Doherty"
+        },
+        {
+          "number": 4,
+          "name": "Shamus Doherty"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        0,
+        1
+      ]
+    },
+    {
+      "period": "1st Period",
+      "clock": "12:59",
+      "team": "Norfolk Mallards",
+      "scorer": {
+        "number": 28,
+        "name": "Cameron Lindsay"
+      },
+      "assists": [],
+      "strength": "even strength",
+      "score": [
+        1,
+        1
+      ]
+    },
+    {
+      "period": "1st Period",
+      "clock": "15:59",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 71,
+        "name": "Tucker Twardosky"
+      },
+      "assists": [
+        {
+          "number": 13,
+          "name": "John Hamilton"
+        },
+        {
+          "number": 18,
+          "name": "Brendan Young"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        1,
+        2
+      ]
+    },
+    {
+      "period": "2nd Period",
+      "clock": "0:09",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 18,
+        "name": "Brendan Young"
+      },
+      "assists": [
+        {
+          "number": 13,
+          "name": "John Hamilton"
+        },
+        {
+          "number": 37,
+          "name": "Luke Plumley"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        1,
+        3
+      ]
+    },
+    {
+      "period": "2nd Period",
+      "clock": "13:26",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 74,
+        "name": "Patrick Wrenn"
+      },
+      "assists": [
+        {
+          "number": 11,
+          "name": "Robert Murphy"
+        },
+        {
+          "number": 7,
+          "name": "Jackson Legro"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        1,
+        4
+      ]
+    },
+    {
+      "period": "2nd Period",
+      "clock": "14:05",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 9,
+        "name": "Jacob Howell"
+      },
+      "assists": [
+        {
+          "number": 18,
+          "name": "Brendan Young"
+        },
+        {
+          "number": 7,
+          "name": "Jackson Legro"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        1,
+        5
+      ]
+    },
+    {
+      "period": "3rd Period",
+      "clock": "0:35",
+      "team": "Norfolk Mallards",
+      "scorer": {
+        "number": 28,
+        "name": "Cameron Lindsay"
+      },
+      "assists": [
+        {
+          "number": 34,
+          "name": "Thomas Deguire"
+        },
+        {
+          "number": 41,
+          "name": "Matthew Brooker"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        2,
+        5
+      ]
+    },
+    {
+      "period": "3rd Period",
+      "clock": "6:15",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 71,
+        "name": "Tucker Twardosky"
+      },
+      "assists": [
+        {
+          "number": 18,
+          "name": "Brendan Young"
+        },
+        {
+          "number": 37,
+          "name": "Luke Plumley"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        2,
+        6
+      ]
+    },
+    {
+      "period": "3rd Period",
+      "clock": "7:17",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 18,
+        "name": "Brendan Young"
+      },
+      "assists": [
+        {
+          "number": 7,
+          "name": "Richard Colarusso"
+        },
+        {
+          "number": 9,
+          "name": "Jacob Howell"
+        }
+      ],
+      "strength": "short handed",
+      "score": [
+        2,
+        7
+      ]
+    },
+    {
+      "period": "3rd Period",
+      "clock": "8:22",
+      "team": "Salem Sasquatch",
+      "scorer": {
+        "number": 88,
+        "name": "Dylan Vrees"
+      },
+      "assists": [
+        {
+          "number": 69,
+          "name": "Jack Doherty"
+        }
+      ],
+      "strength": "short handed",
+      "score": [
+        2,
+        8
+      ]
+    },
+    {
+      "period": "3rd Period",
+      "clock": "8:40",
+      "team": "Norfolk Mallards",
+      "scorer": {
+        "number": 41,
+        "name": "Matthew Brooker"
+      },
+      "assists": [
+        {
+          "number": 34,
+          "name": "Thomas Deguire"
+        }
+      ],
+      "strength": "even strength",
+      "score": [
+        3,
+        8
+      ]
+    }
+  ],
+  "penalties": [
+    {
+      "period": "1st Period",
+      "clock": "2:44",
+      "team": "Norfolk Mallards",
+      "player": {
+        "number": 16,
+        "name": "Kyle Mastroianni"
+      },
+      "infraction": "Hooking - Minor",
+      "minutes": 2
+    },
+    {
+      "period": "2nd Period",
+      "clock": "15:29",
+      "team": "Norfolk Mallards",
+      "player": {
+        "number": 28,
+        "name": "Cameron Lindsay"
+      },
+      "infraction": "Hooking - Minor",
+      "minutes": 2
+    },
+    {
+      "period": "3rd Period",
+      "clock": "2:50",
+      "team": "Salem Sasquatch",
+      "player": {
+        "number": 7,
+        "name": "Richard Colarusso"
+      },
+      "infraction": "Slashing - Minor",
+      "minutes": 2
+    },
+    {
+      "period": "3rd Period",
+      "clock": "6:31",
+      "team": "Salem Sasquatch",
+      "player": {
+        "number": 37,
+        "name": "Luke Plumley"
+      },
+      "infraction": "Hooking - Minor",
+      "minutes": 2
+    },
+    {
+      "period": "3rd Period",
+      "clock": "9:05",
+      "team": "Norfolk Mallards",
+      "player": {
+        "number": 16,
+        "name": "Kyle Mastroianni"
+      },
+      "infraction": "High-Sticking - Minor",
+      "minutes": 2
+    }
+  ]
+}

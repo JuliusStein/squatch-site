@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-24T01:18:38Z",
+  "updated": "2026-12-08T03:15:20Z",
   "games": [
     {
       "id": "45919855",
@@ -98,7 +98,13 @@
       "time": "8:55 PM",
       "location": "Salem Icenter",
       "opponent": "Norfolk Mallards",
-      "home": true
+      "home": true,
+      "score": {
+        "salem": 8,
+        "opponent": 3,
+        "result": "W",
+        "note": ""
+      }
     },
     {
       "id": "45919879",
